@@ -10,7 +10,7 @@
   <meta name="theme-color" content="#2e7ad1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500&family=Montserrat:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     /* Palette from the outdoor sign (blue + white + soft blue), cream base */
     :root {
@@ -34,31 +34,32 @@
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body { margin: 0; font-family: "Montserrat", system-ui, sans-serif; font-size: 16.5px; line-height: 1.7; color: var(--ink); background: var(--cream); }
-    h1, h2, h3 { font-family: "Playfair Display", Georgia, serif; font-weight: 500; line-height: 1.2; margin: 0 0 .5em; }
+    h1, h2, h3 { font-family: "Quicksand", "Montserrat", sans-serif; font-weight: 500; line-height: 1.2; margin: 0 0 .5em; }
     h2 { font-size: clamp(1.9rem, 4vw, 2.5rem); }
     a { color: var(--blue-dark); }
     img { max-width: 100%; display: block; }
     .wrap { max-width: 1100px; margin: 0 auto; padding: 0 22px; }
     .eyebrow { font-weight: 700; font-size: .75rem; letter-spacing: .22em; text-transform: uppercase; color: var(--blue); margin-bottom: 10px; }
-    .wordmark { font-family: "Quicksand", sans-serif; font-weight: 300; letter-spacing: .01em; }
 
     /* Header */
     header { position: sticky; top: 0; z-index: 10; background: rgba(250,246,239,.95); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
     .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
-    .logo { font-size: 1.9rem; color: var(--blue); text-decoration: none; line-height: 1; }
+    .logo { display: block; line-height: 0; }
+    .logo img { height: 28px; width: auto; }
     nav ul { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; }
     nav a { color: var(--ink); text-decoration: none; font-weight: 500; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; }
     nav a:hover { color: var(--blue); }
-    @media (max-width: 680px) { nav ul { gap: 14px; } nav a { font-size: .72rem; } .logo { font-size: 1.5rem; } }
+    @media (max-width: 680px) { nav ul { gap: 14px; } nav a { font-size: .72rem; } .logo img { height: 22px; } }
     @media (max-width: 440px) { nav li.opt { display: none; } }
 
     /* Hero */
     .hero { background: var(--blue) var(--pattern); color: #fff; padding: 70px 0; overflow: hidden; }
     .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; }
-    .hero h1 { font-family: "Quicksand", sans-serif; font-weight: 300; font-size: clamp(3.2rem, 9vw, 5.6rem); line-height: 1; margin: 0; }
+    .hero h1 { margin: 0; line-height: 0; }
+    .hero-logo { width: min(100%, 520px); height: auto; }
     .tagline { font-weight: 700; letter-spacing: .25em; font-size: .9rem; margin: 18px 0 24px; color: #dce9f8; }
     .hero p { font-size: 1.1rem; max-width: 30em; color: #eef4fb; margin: 0; }
-    .hero img { border-radius: 200px 200px var(--radius) var(--radius); box-shadow: 0 20px 40px rgba(0,0,0,.2); aspect-ratio: 4 / 5; object-fit: cover; width: 100%; }
+    .hero .storefront { border-radius: 200px 200px var(--radius) var(--radius); box-shadow: 0 20px 40px rgba(0,0,0,.2); aspect-ratio: 4 / 5; object-fit: cover; width: 100%; }
     .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
     .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 26px; border-radius: 999px; font-weight: 700; font-size: .82rem; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; }
     .btn-white { background: #fff; color: var(--blue-dark); }
@@ -67,7 +68,7 @@
     .btn-outline-white:hover { background: rgba(255,255,255,.12); }
     .btn-blue { background: var(--blue); color: #fff; }
     .btn-blue:hover { background: var(--blue-dark); }
-    @media (max-width: 820px) { .hero-grid { grid-template-columns: 1fr; gap: 36px; } .hero { padding: 48px 0; } .hero img { max-width: 420px; margin: 0 auto; } }
+    @media (max-width: 820px) { .hero-grid { grid-template-columns: 1fr; gap: 36px; } .hero { padding: 48px 0; } .hero .storefront { max-width: 420px; margin: 0 auto; } }
 
     /* Seasonal notice */
     .notice { background: #dce9f8; color: var(--blue-dark); text-align: center; padding: 12px 22px; font-weight: 500; font-size: .92rem; }
@@ -82,7 +83,7 @@
     .story-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 52px; align-items: center; }
     .story-grid .photo { aspect-ratio: 4 / 5; }
     .story p { color: var(--ink); }
-    .signoff { font-family: "Playfair Display", serif; font-style: italic; font-size: 1.2rem; color: var(--blue-dark); }
+    .signoff { font-family: "Quicksand", sans-serif; font-weight: 600; font-size: 1.2rem; color: var(--blue-dark); }
     @media (max-width: 820px) { .story-grid { grid-template-columns: 1fr; } }
 
     /* Categories */
@@ -114,7 +115,8 @@
     .giftcard h2 { color: #fff; }
     .giftcard p { margin: 0; color: #eef4fb; }
     .giftcard a { color: #fff; font-weight: 700; }
-    .gc-art { width: 170px; aspect-ratio: 1.6; border-radius: 12px; background: #fff; color: var(--blue); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 1.6rem; box-shadow: 0 10px 24px rgba(0,0,0,.2); transform: rotate(-5deg); }
+    .gc-art { width: 170px; aspect-ratio: 1.6; border-radius: 12px; background: #fff; color: var(--blue); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; box-shadow: 0 10px 24px rgba(0,0,0,.2); transform: rotate(-5deg); }
+    .gc-art img { width: 58%; height: auto; }
     .gc-art small { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: .5rem; letter-spacing: .25em; color: var(--blue-dark); margin-top: 4px; }
     @media (max-width: 640px) { .giftcard { grid-template-columns: 1fr; padding: 32px; } }
 
@@ -127,7 +129,7 @@
 
 <header>
   <div class="wrap nav">
-    <a class="logo wordmark" href="#top">evie + mae</a>
+    <a class="logo" href="#top"><img src="images/logo-blue.png" alt="evie + mae" width="1016" height="162"></a>
     <nav>
       <ul>
         <li><a href="#story">Our Story</a></li>
@@ -143,7 +145,7 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <h1>evie + mae</h1>
+        <h1><img class="hero-logo" src="images/logo-white.png" alt="evie + mae" width="1016" height="162"></h1>
         <div class="tagline">BABY + KIDS + GIFTS</div>
         <p>A thoughtfully curated boutique in Winona Lake offering baby and children's clothing, toys, unique gifts, jewelry and special finds for all ages.</p>
         <div class="btns">
@@ -151,7 +153,7 @@
           <a class="btn btn-outline-white" href="#story">Our story</a>
         </div>
       </div>
-      <img src="images/storefront.jpg" alt="The Evie + Mae sign outside the shop at 801 E Canal St" width="1080" height="1434">
+      <img class="storefront" src="images/storefront.jpg" alt="The Evie + Mae sign outside the shop at 801 E Canal St" width="1080" height="1434">
     </div>
   </section>
 
@@ -229,7 +231,7 @@
   <section id="gift-cards" class="alt">
     <div class="wrap">
       <div class="giftcard">
-        <div class="gc-art wordmark">evie + mae<small>GIFT CARD</small></div>
+        <div class="gc-art"><img src="images/em-blue.png" alt="e+m" width="479" height="162"><small>GIFT CARD</small></div>
         <div>
           <h2>Gift Cards</h2>
           <!-- TODO: confirm gift card details (amounts, in-store only?) -->
