@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evie + Mae | Gifts &amp; Baby and Kids Boutique in Winona Lake, IN</title>
+  <meta name="description" content="Evie + Mae is a gift shop and baby and kids boutique at 801 E Canal St in Winona Lake, Indiana. Formerly Belove.">
+  <!-- DRAFT: remove this noindex before going live on evieandmae.com -->
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Placeholder palette -- swap to match the shop's outdoor sign */
+    :root {
+      --cream: #fbf7f1;
+      --paper: #ffffff;
+      --ink: #3b3430;
+      --muted: #7a6f68;
+      --accent: #c98b7d;      /* blush */
+      --accent-dark: #a86b5e;
+      --sage: #9bab95;
+      --line: #eadfd4;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Nunito Sans", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.65;
+      font-size: 17px;
+    }
+    h1, h2, h3 { font-family: "Fraunces", Georgia, serif; font-weight: 600; line-height: 1.2; margin: 0 0 .5em; }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); }
+    a { color: var(--accent-dark); }
+    img { max-width: 100%; display: block; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+
+    /* Header */
+    header { position: sticky; top: 0; z-index: 10; background: rgba(251,247,241,.94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 66px; }
+    .logo { font-family: "Fraunces", serif; font-size: 1.6rem; font-weight: 600; color: var(--ink); text-decoration: none; letter-spacing: .5px; }
+    .logo span { color: var(--accent); }
+    nav ul { display: flex; gap: 24px; list-style: none; margin: 0; padding: 0; }
+    nav a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: .95rem; }
+    nav a:hover { color: var(--accent-dark); }
+    @media (max-width: 640px) { nav ul { gap: 14px; } nav a { font-size: .85rem; } .logo { font-size: 1.3rem; } }
+    @media (max-width: 420px) { nav li.opt { display: none; } }
+
+    /* Hero */
+    .hero { padding: 72px 0 64px; }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
+    .eyebrow { text-transform: uppercase; letter-spacing: 2px; font-size: .8rem; font-weight: 700; color: var(--sage); margin-bottom: 10px; }
+    .hero h1 { font-size: clamp(2.4rem, 6vw, 3.6rem); }
+    .hero p { font-size: 1.15rem; color: var(--muted); max-width: 32em; }
+    .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+    .btn { display: inline-block; padding: 12px 24px; border-radius: 999px; font-weight: 700; text-decoration: none; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-ghost { border: 2px solid var(--accent); color: var(--accent-dark); }
+    @media (max-width: 800px) { .hero-grid { grid-template-columns: 1fr; } .hero { padding: 44px 0; } }
+
+    /* Photo placeholders -- replace with the shop's photos */
+    .photo {
+      background: linear-gradient(135deg, #f1e2da, #e3e9df);
+      border-radius: var(--radius);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted); font-size: .9rem; font-style: italic;
+      aspect-ratio: 4 / 3;
+    }
+    .photo.tall { aspect-ratio: 4 / 5; }
+
+    section { padding: 72px 0; }
+    section.alt { background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+
+    /* Story */
+    .story-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; align-items: center; }
+    @media (max-width: 800px) { .story-grid { grid-template-columns: 1fr; } }
+
+    /* Shop categories */
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; margin-top: 28px; }
+    .card { background: var(--cream); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+    .card .body { padding: 20px 22px 24px; }
+    .card h3 { font-size: 1.3rem; }
+    .card p { margin: 0; color: var(--muted); }
+
+    /* Brands */
+    .brands { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; padding: 0; list-style: none; }
+    .brands li { background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 10px 20px; font-weight: 600; }
+    .brands li.todo { color: var(--muted); font-style: italic; font-weight: 400; }
+
+    /* Visit */
+    .visit-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; }
+    @media (max-width: 800px) { .visit-grid { grid-template-columns: 1fr; } }
+    .info dt { font-weight: 700; margin-top: 18px; color: var(--sage); text-transform: uppercase; letter-spacing: 1.5px; font-size: .8rem; }
+    .info dd { margin: 4px 0 0; }
+    .hours { border-collapse: collapse; }
+    .hours td { padding: 2px 18px 2px 0; }
+    .map { width: 100%; min-height: 320px; border: 0; border-radius: var(--radius); }
+
+    /* Gift cards */
+    .giftcard { display: grid; grid-template-columns: auto 1fr; gap: 32px; align-items: center; background: var(--accent); color: #fff; border-radius: var(--radius); padding: 40px; }
+    .giftcard h2 { color: #fff; }
+    .giftcard p { margin: 0; }
+    .giftcard a { color: #fff; font-weight: 700; }
+    .gc-art { width: 150px; aspect-ratio: 1.6; border-radius: 10px; background: var(--cream); color: var(--accent-dark); display: flex; align-items: center; justify-content: center; font-family: "Fraunces", serif; font-size: 1.3rem; box-shadow: 0 8px 20px rgba(0,0,0,.15); transform: rotate(-4deg); }
+    @media (max-width: 640px) { .giftcard { grid-template-columns: 1fr; padding: 30px; } }
+
+    /* Social */
+    .social { text-align: center; }
+    .social-links { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-top: 20px; }
+    .social-links a { display: inline-flex; align-items: center; gap: 8px; }
+    .social-links svg { width: 20px; height: 20px; fill: currentColor; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">Evie <span>+</span> Mae</a>
+    <nav>
+      <ul>
+        <li><a href="#story">Our Story</a></li>
+        <li class="opt"><a href="#brands">Brands</a></li>
+        <li><a href="#visit">Visit</a></li>
+        <li><a href="#gift-cards">Gift Cards</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Winona Lake, Indiana</div>
+        <h1>Gifts for everyone, and something sweet for the little ones.</h1>
+        <p>Evie + Mae is a gift shop and baby and kids boutique on Canal Street in the Village at Winona.</p>
+        <div class="btns">
+          <a class="btn btn-primary" href="#visit">Plan your visit</a>
+          <a class="btn btn-ghost" href="#story">Our story</a>
+        </div>
+      </div>
+      <div class="photo tall">Shop photo coming soon</div>
+    </div>
+  </section>
+
+  <!-- Story -->
+  <section id="story" class="alt">
+    <div class="wrap story-grid">
+      <div class="photo">Family photo coming soon</div>
+      <div>
+        <div class="eyebrow">New owners, same cozy shop</div>
+        <h2>Our Story</h2>
+        <!-- DRAFT copy: replace with Amanda's own words -->
+        <p>You may remember this little shop as Belove. In October 2026, Amanda and her family took over and gave it a new name: Evie + Mae.</p>
+        <p>We're keeping what you loved about Belove, including favorites like MudLOVE and Bel Kai, and adding a baby and kids boutique full of thoughtful finds for the littlest people in your life.</p>
+        <p>Stop in, say hello, and let us help you find the perfect gift.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- What we carry -->
+  <section>
+    <div class="wrap">
+      <div class="eyebrow">What you'll find</div>
+      <h2>Two shops in one</h2>
+      <div class="cards">
+        <div class="card">
+          <div class="photo">Gift shop photo coming soon</div>
+          <div class="body">
+            <h3>Gift Shop</h3>
+            <p>Jewelry, home goods and meaningful gifts for birthdays, holidays and just-because moments.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="photo">Boutique photo coming soon</div>
+          <div class="body">
+            <h3>Baby &amp; Kids Boutique</h3>
+            <p>Sweet clothing, toys and keepsakes for babies and kids, plus easy baby shower gifts.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brands -->
+  <section id="brands" class="alt">
+    <div class="wrap">
+      <div class="eyebrow">Brands we carry</div>
+      <h2>Favorites on our shelves</h2>
+      <!-- TODO: full brand list from Kenady -->
+      <ul class="brands">
+        <li>MudLOVE</li>
+        <li>Bel Kai</li>
+        <li class="todo">More brands coming soon</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Visit -->
+  <section id="visit">
+    <div class="wrap visit-grid">
+      <div>
+        <div class="eyebrow">Come see us</div>
+        <h2>Visit the Shop</h2>
+        <dl class="info">
+          <dt>Address</dt>
+          <dd><a href="https://maps.google.com/?q=801+E+Canal+St,+Winona+Lake,+IN+46590" target="_blank" rel="noopener">801 E Canal St<br>Winona Lake, IN 46590</a></dd>
+          <dt>Phone</dt>
+          <dd><a href="tel:+15742213902">(574) 221-3902</a></dd>
+          <dt>Hours</dt>
+          <dd>
+            <!-- TODO: confirm hours with Amanda/Kenady -->
+            <table class="hours">
+              <tr><td>Monday – Saturday</td><td>TBD</td></tr>
+              <tr><td>Sunday</td><td>TBD</td></tr>
+            </table>
+          </dd>
+        </dl>
+      </div>
+      <iframe class="map" title="Map to Evie + Mae" loading="lazy"
+        src="https://www.google.com/maps?q=801+E+Canal+St,+Winona+Lake,+IN+46590&output=embed"></iframe>
+    </div>
+  </section>
+
+  <!-- Gift cards -->
+  <section id="gift-cards" class="alt">
+    <div class="wrap">
+      <div class="giftcard">
+        <div class="gc-art">Evie + Mae</div>
+        <div>
+          <h2>Gift Cards</h2>
+          <!-- TODO: confirm gift card details (amounts, in-store only?) -->
+          <p>Not sure what to pick? Evie + Mae gift cards are available in the shop. Stop in or call <a href="tel:+15742213902">(574) 221-3902</a> to get one.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Social -->
+  <section class="social">
+    <div class="wrap">
+      <div class="eyebrow">Stay in the loop</div>
+      <h2>Follow along for new arrivals</h2>
+      <div class="social-links">
+        <!-- TODO: confirm Facebook page URL -->
+        <a class="btn btn-ghost" href="https://www.facebook.com/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.4 0-4.1 1.5-4.1 4.2v2.3H7.5V14h2.7v8h3.3z"/></svg>
+          Facebook
+        </a>
+        <a class="btn btn-ghost" href="https://www.instagram.com/eviemaegifts/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM21.9 8.2c-.1-1.6-.4-3-1.6-4.2S17.4 2.2 15.8 2.1C14.2 2 9.8 2 8.2 2.1 6.6 2.2 5.2 2.5 4 3.7S2.2 6.6 2.1 8.2C2 9.8 2 14.2 2.1 15.8c.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.6.1 6 .1 7.6 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.6.1-6 0-7.6zM19.8 18a3 3 0 0 1-1.7 1.7c-1.2.5-4 .4-5.3.4s-4.1.1-5.3-.4A3 3 0 0 1 5.8 18c-.5-1.2-.4-4-.4-5.3s-.1-4.1.4-5.3a3 3 0 0 1 1.7-1.7c1.2-.5 4-.4 5.3-.4s4.1-.1 5.3.4a3 3 0 0 1 1.7 1.7c.5 1.2.4 4 .4 5.3s.1 4.1-.4 5.3z"/></svg>
+          @eviemaegifts
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script type="module" src="https://cdn.jsdelivr.net/gh/rh7112/hurd-footer@main/hurd-footer.js"></script>
+<hurd-footer tagline="Evie + Mae · Winona Lake, IN" link-href="https://hurd.cc"></hurd-footer>
+
+</body>
+</html>
